@@ -1,0 +1,199 @@
+<mvc:View
+    controllerName="com.fiori.zmasterdetailapplication.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+    
+    <SplitApp id="SplitApp">
+        <!-- MASTER -->
+        <masterPages>
+            <Page>
+                <content>
+                    <SearchField
+                        width="100%"
+                        liveChange="onSearch"
+                        placeholder="Search Order No"/>
+                    <List
+                        id="idOrderList"
+                        mode="SingleSelectMaster"
+                        selectionChange="onSelectOrder"
+                        items="{orders>/}">
+                        <items>
+                            <StandardListItem
+                                title="{orders>OrderNo}"
+                                description="{orders>CustomerId}"
+                                info="{orders>FinalAmount}"
+                                type="Navigation"/>
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </masterPages>
+
+        <!-- DETAIL -->
+        <detailPages>
+            <Page>
+                <content>
+                    <VBox width="100%">
+                        <Panel
+                            headerText="Header Details"
+                            class="sapUiSmallMargin">
+                            <VBox class="sapUiSmallMargin">
+                                <f:SimpleForm
+                                    xmlns:f="sap.ui.layout.form"
+                                    xmlns:core="sap.ui.core"
+                                    id="SalesHeaderForm"
+                                    editable="false"
+                                    layout="ColumnLayout"
+                                    columnsM="2"
+                                    columnsL="3"
+                                    columnsXL="4">
+                                    <f:content>
+                                        <Label text="Order Number" />
+                                        <Text text="{selected>/OrderNo}" />
+
+                                        <Label text="Customer ID" />
+                                        <Text text="{selected>/CustomerId}" />
+
+                                        <Label text="Order Date" />
+                                        <Text text="{selected>/OrderDate}" />
+
+                                        <Label text="Delivery Date" />
+                                        <Text text="{selected>/DeliveryDate}" />
+
+                                        <Label text="Order Value" />
+                                        <Text text="{selected>/OrderValue}" />
+
+                                        <Label text="Final Amount" />
+                                        <Text text="{selected>/FinalAmount}" />
+
+                                        <Label text="Discount" />
+                                        <Text text="{selected>/Discount}" />
+
+                                        <Label text="Tax" />
+                                        <Text text="{selected>/Tax}" />
+
+                                        <Label text="Created On" />
+                                        <Text text="{selected>/CreatedOn}" />
+
+                                        <Label text="Created At" />
+                                        <Text text="{selected>/CreatedAt}" />
+                                    </f:content>
+                                </f:SimpleForm>
+                            </VBox>
+                        </Panel>
+                        
+                            <Table
+                                id="idItemTable"
+                                items="{items>/results}"
+                                mode="MultiSelect">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Item Details" level="H3" />
+                                    <ToolbarSpacer />
+                                    <SearchField
+                                        id="idItemSearch"
+                                        width="20rem"
+                                        liveChange="onSearchItem"
+                                        placeholder="Search Item No"/>
+                                    <Button
+                                        icon="sap-icon://excel-attachment"
+                                        tooltip="Export"/>
+                                    <Button
+                                        icon="sap-icon://action-settings"
+                                        tooltip="Settings"/>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                                <columns>
+                                    <Column>
+                                        <Text text="Item No" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="Product ID" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="Quantity" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="Unit Price" />
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="Line Total" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{items>ItemNo}" />
+                                            <Text text="{items>ProductId}" />
+                                            <Text text="{items>Quantity}" />
+                                            <Text text="{items>UnitPrice}" />
+                                            <Text text="{items>LineTotal}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        
+                    </VBox>
+                </content>
+                <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer />
+                        <Button
+                            text="Request For Quantity"
+                            type="Accept"
+                            press="onRequestQuantity"/>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+            <Page
+                id="requestPage"
+                title="Request For Quantity"
+                showNavButton="true"
+                navButtonPress="onBackToOrderDetails">
+                <content>
+                    <VBox class="sapUiMediumMargin">
+                        <Title
+                            text="Selected Item Details"
+                            level="H2"/>
+
+                        <List
+                            items="{selectedItems>/}"
+                            showSeparators="All">
+                            <CustomListItem>
+                                <VBox class="sapUiSmallMargin">
+                                    <f:SimpleForm
+                                        editable="false"
+                                        layout="ResponsiveGridLayout">
+                                        <f:content>
+                                            <Label text="Order Number" />
+                                            <Text text="{selectedItems>ItemNo}" />
+
+                                            <Label text="Item Number" />
+                                            <Text text="{selectedItems>ProductId}" />
+
+                                            <Label text="Description" />
+                                            <Text text="{selectedItems>Quantity}" />
+
+                                            <Label text="Description" />
+                                            <Text text="{selectedItems>UnitPrice}" />
+
+                                            <Label text="Description" />
+                                            <Text text="{selectedItems>LineTotal}" />
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+                </content>
+            </Page>
+        </detailPages>
+    </SplitApp>
+</mvc:View>
